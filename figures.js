@@ -37,7 +37,7 @@
       svg.innerHTML = '';
       txt(svg, W / 2, 40, 'OYXOY', 'svf-title', { 'text-anchor': 'middle' });
       txt(svg, W / 2, 62, 'multi-label natural language inference for Modern Greek', 'svf-sub', { 'text-anchor': 'middle' });
-      var tiles = [['1,762', 'NLI pairs', '1,049 new + 713 re-annotated FraCaS'], ['6,896', 'word senses', 'from 14,416 usage examples'], ['140', 'multi-label pairs', '110 new + 30 FraCaS']];
+      var tiles = [['1,762', 'NLI pairs', '1,049 new + 713 FraCaS'], ['6,896', 'word senses', 'from 14,416 usage examples'], ['140', 'multi-label pairs', '110 new + 30 FraCaS']];
       tiles.forEach(function (t, i) {
         var x = 20 + i * 177, g = el('g', {}, svg);
         el('rect', { x: x, y: 80, width: 166, height: 82, rx: 12, 'class': 'svf-tile' }, g);
@@ -103,7 +103,7 @@
   ];
 
   function distance(root) {
-    var W = 560, H = 696, cx = 280, cy = 238, R = 138, cur = 0;
+    var W = 560, H = 724, cx = 280, cy = 266, R = 134, cur = 0;
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Seven dimensions of linguistic distance and the time depth of the language pairs studied' }, root);
     txt(svg, W / 2, 38, 'Seven-dimensional linguistic distance', 'svf-title sm', { 'text-anchor': 'middle' });
     txt(svg, W / 2, 60, 'd(L₁, L₂) combines seven views of how two languages differ', 'svf-sub', { 'text-anchor': 'middle' });
@@ -116,7 +116,7 @@
       var g = el('g', { 'class': 'svf-dim', tabindex: 0, role: 'button' }, dots);
       el('circle', { cx: x, cy: y, r: 21, fill: d.c, 'class': 'svf-dimc' }, g);
       txt(g, x, y + 5, String(i + 1), 'svf-dimn', { 'text-anchor': 'middle' });
-      var lx = cx + (R + 40) * Math.cos(a), ly = cy + (R + 36) * Math.sin(a) + 4;
+      var lx = cx + (R + 48) * Math.cos(a), ly = cy + (R + 40) * Math.sin(a) + 4;
       var anchor = Math.abs(Math.cos(a)) < 0.3 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
       txt(g, anchor === 'middle' ? lx : lx + (anchor === 'start' ? -8 : 8), ly, d.name, 'svf-diml', { 'text-anchor': anchor, fill: d.c });
       g.addEventListener('mouseenter', function () { cur = i; upd(); });
@@ -134,14 +134,14 @@
       spokeEls.forEach(function (s, i) { s.setAttribute('stroke-opacity', i === cur ? 0.95 : 0.25); s.setAttribute('stroke-width', i === cur ? 3 : 1.5); });
       dotEls.forEach(function (g, i) { g.classList.toggle('on', i === cur); });
       info.innerHTML = '';
-      el('rect', { x: 40, y: 432, width: 480, height: 46, rx: 12, 'class': 'svf-box' }, info);
-      el('circle', { cx: 62, cy: 455, r: 7, fill: d.c }, info);
-      txt(info, 78, 452, d.name + (d.src ? '  ·  ' + d.src : ''), 'svf-infot');
-      txt(info, 78, 469, d.what, 'svf-tsub', {});
+      el('rect', { x: 40, y: 460, width: 480, height: 46, rx: 12, 'class': 'svf-box' }, info);
+      el('circle', { cx: 62, cy: 483, r: 7, fill: d.c }, info);
+      txt(info, 78, 480, d.name + (d.src ? '  ·  ' + d.src : ''), 'svf-infot');
+      txt(info, 78, 497, d.what, 'svf-tsub', {});
     }
     upd();
     // time-depth bars
-    var top = 516, row = 34, x0 = 20, x1 = 470, max = 2500;
+    var top = 544, row = 34, x0 = 20, x1 = 470, max = 2500;
     txt(svg, 20, top - 10, 'TIME DEPTH OF THE ANCESTOR → DESCENDANT PAIRS', 'svf-cap');
     BRANCHES.forEach(function (b, i) {
       var y = top + i * row, w = (x1 - x0) * b.yrs / max;

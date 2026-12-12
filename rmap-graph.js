@@ -79,7 +79,7 @@
       var rad = 13 + deg[i] * 2.2;
       el('circle', { r: rad }, g);
       var lines = SHORT[n.id] || [RMAP[n.id].label];
-      lines.forEach(function (ln, k) { el('text', { y: rad + 15 + k * 13 }, g).textContent = ln; });
+      lines.forEach(function (ln, k) { el('text', { y: rad + 15 + k * 14.5 }, g).textContent = ln; });
       el('title', {}, g).textContent = RMAP[n.id].label;
     } else {
       el('rect', { x: -6, y: -6, width: 12, height: 12, transform: 'rotate(45)' }, g);
@@ -87,6 +87,34 @@
     }
     return g;
   });
+
+  // label-collision pass: measure each node with its label and push software tools apart
+  function clamp(n) { n.x = Math.max(56, Math.min(W - 56, n.x)); n.y = Math.max(26, Math.min(H - 30, n.y)); }
+  function boxOf(k) { var b = nodeEls[k].getBBox(); return { x: nodes[k].x + b.x, y: nodes[k].y + b.y, r: nodes[k].x + b.x + b.width, b: nodes[k].y + b.y + b.height }; }
+  function relax() {
+    for (var it = 0; it < 120; it++) {
+      var moved = false;
+      for (var i = 0; i < nodes.length; i++) for (var j = i + 1; j < nodes.length; j++) {
+        var A = nodes[i], B = nodes[j];
+        if (A.kind === 'area' && B.kind === 'area') continue;
+        if (nodeEls[i].style.display === 'none' || nodeEls[j].style.display === 'none') continue;
+        var a = boxOf(i), b = boxOf(j), pad = (A.kind === 'software' && B.kind === 'software') ? 12 : 8;
+        var ox = Math.min(a.r, b.r) - Math.max(a.x, b.x) + pad, oy = Math.min(a.b, b.b) - Math.max(a.y, b.y) + pad;
+        if (ox <= 0 || oy <= 0) continue;
+        moved = true;
+        var wa = A.kind === 'software' ? (B.kind === 'software' ? 0.5 : 1) : 0, wb = 1 - wa;
+        if (oy <= ox) { var sy = (a.y + a.b) / 2 < (b.y + b.b) / 2 ? -1 : 1; A.y += sy * oy * wa; B.y -= sy * oy * wb; }
+        else { var sx = (a.x + a.r) / 2 < (b.x + b.r) / 2 ? -1 : 1; A.x += sx * ox * wa; B.x -= sx * ox * wb; }
+        clamp(A); clamp(B);
+        nodeEls[i].setAttribute('transform', 'translate(' + A.x.toFixed(1) + ',' + A.y.toFixed(1) + ')');
+        nodeEls[j].setAttribute('transform', 'translate(' + B.x.toFixed(1) + ',' + B.y.toFixed(1) + ')');
+      }
+      if (!moved) break;
+    }
+    edgeEls.forEach(function (l, k) { var e = edges[k]; l.setAttribute('x1', nodes[e.a].x); l.setAttribute('y1', nodes[e.a].y); l.setAttribute('x2', nodes[e.b].x); l.setAttribute('y2', nodes[e.b].y); });
+  }
+  relax();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relax);
 
   var wrap = svg.closest('.rmap-graph-wrap');
   function neighbours(i) {

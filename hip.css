@@ -263,3 +263,114 @@ html:not([data-theme="dark"]) .hero img[src*="svarna-hero"] { filter: brightness
   .hx-proj { padding: 1.4rem; }
   .hx-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- NLI page emblems (inline SVG in research cards) ---------- */
+html[data-theme="dark"] { --hx-ok: #6ee7b7; }
+html:not([data-theme="dark"]) { --hx-ok: #147b55; }
+.em { width: 100%; height: 100%; display: block; }
+.em-s1 { stop-color: var(--hx-sym); } .em-s2 { stop-color: var(--hx-emb); } .em-s3 { stop-color: var(--hx-neu); }
+.em text { font-family: var(--font-mono); }
+.em-head { font: 600 13px var(--font-mono); fill: var(--hx-muted); letter-spacing: .1em; }
+.em-band { fill: rgba(127, 127, 160, .07); stroke: var(--hx-line); }
+.em-glyph { font: 700 34px var(--font-serif) !important; fill: var(--hx-sym); letter-spacing: .05em; }
+.em-glyph.dim { fill: var(--hx-muted); }
+.em-lab { font: 600 14px var(--font-primary) !important; fill: var(--hx-text); }
+.em-sub { font: 400 12px var(--font-mono); fill: var(--hx-muted); }
+.em-tiny { font: 500 11px var(--font-mono); fill: var(--hx-muted); letter-spacing: .04em; }
+.em-okc { fill: rgba(110, 231, 183, .16); stroke: var(--hx-ok); stroke-width: 1.5; }
+.em-noc { fill: rgba(255, 107, 154, .14); stroke: var(--hx-neg); stroke-width: 1.5; }
+.em-ok { fill: none; stroke: var(--hx-ok); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.em-no { fill: none; stroke: var(--hx-neg); stroke-width: 2.6; stroke-linecap: round; }
+.em-bar { fill: rgba(127, 127, 160, .14); stroke: var(--hx-line2); stroke-width: 1; }
+.em-bar.hi { stroke: none; }
+.em-num { font: 700 13px var(--font-mono); fill: var(--hx-soft); }
+.em-num.on { fill: #0a0f20; }
+html:not([data-theme="dark"]) .em-num.on { fill: #ffffff; }
+.em-pointer { fill: none; stroke: var(--hx-emb); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.em-axis { fill: none; stroke: var(--hx-line2); stroke-width: 1.4; }
+.em-flow { fill: none; stroke-width: 2.4; stroke-dasharray: 6 7; animation: emflow 1.2s linear infinite; }
+@keyframes emflow { to { stroke-dashoffset: -26; } }
+.em-box { fill: var(--hx-panel); stroke: var(--hx-line2); stroke-width: 1.4; }
+.em-greek { font: 600 18px var(--font-serif) !important; fill: var(--hx-sym); }
+.em-line { stroke: var(--hx-muted); stroke-width: 2; stroke-linecap: round; }
+.em-nn path { stroke: var(--hx-emb); stroke-opacity: .5; stroke-width: 1.2; }
+.em-n { fill: var(--hx-panel); stroke: var(--hx-emb); stroke-width: 1.8; }
+.em-n.hi, .em-g.hi { fill: var(--hx-emb); }
+.em-edge { stroke: var(--hx-neu); stroke-opacity: .6; stroke-width: 1.6; }
+.em-g { fill: var(--hx-panel); stroke: var(--hx-neu); stroke-width: 1.8; }
+.em-g.hi { fill: var(--hx-neu); }
+.em-prolog { font: 700 22px var(--font-mono) !important; fill: var(--hx-sym); }
+.em-code { font: 500 12px var(--font-mono); fill: var(--hx-soft); }
+.em-aedge { stroke: var(--hx-line2); stroke-width: 1.8; stroke-linecap: round; }
+.em-aedge.cross-family, .em-aedge.cross-foundation { stroke: var(--hx-emb); }
+.em-anode { fill: rgba(127, 127, 160, .12); stroke: var(--hx-muted); stroke-width: 1.4; }
+.em-anode.t { fill: rgba(245, 185, 66, .22); stroke: var(--hx-sym); }
+.em-alab { font: 600 11.5px var(--font-mono); fill: var(--hx-soft); }
+.research-card:hover .em-flow { animation-duration: .6s; }
+
+/* ---------- NLI page project figures (nli-figs.js) ---------- */
+.svf { background: var(--hx-card) !important; border: 1px solid var(--hx-line) !important; border-radius: 20px !important; box-shadow: none !important; }
+.nf-title { font: 700 28px var(--font-serif); fill: var(--hx-text); }
+.nf-sub { font: 400 13px var(--font-primary); fill: var(--hx-soft); }
+.nf-cap { font: 600 10px var(--font-mono); letter-spacing: .14em; fill: var(--hx-muted); }
+.nf-cite { font: 400 10.5px var(--font-mono); fill: var(--hx-muted); }
+.nf-foot { font: 400 12px var(--font-primary); fill: var(--hx-soft); }
+.nf-gloss { font: 500 12.5px var(--font-primary); fill: var(--hx-text); }
+.nf-steprect, .nf-readrect, .nf-row, .nf-tile, .nf-secthl { fill: rgba(127, 127, 160, .06); stroke: var(--hx-line); transition: stroke .2s, fill .2s; }
+.nf-secthl { fill: transparent; stroke: transparent; }
+.nf-step, .nf-read, .nf-sect { cursor: pointer; outline: none; }
+.nf-step.on .nf-steprect, .nf-read.on .nf-readrect { stroke: var(--hx-emb); stroke-width: 1.6; fill: rgba(167, 139, 250, .1); }
+.nf-step.sym.on .nf-steprect { stroke: var(--hx-sym); fill: rgba(245, 185, 66, .1); }
+.nf-step.neu.on .nf-steprect { stroke: var(--hx-neu); fill: rgba(56, 217, 245, .08); }
+.nf-sect.on .nf-secthl, .nf-sect:hover .nf-secthl { fill: rgba(167, 139, 250, .09); stroke: var(--hx-line); }
+.nf-steph { font: 600 14px var(--font-primary); fill: var(--hx-text); }
+.nf-stepd { font: 400 11.5px var(--font-primary); fill: var(--hx-soft); }
+.nf-dot { stroke-width: 0; } .nf-dot.neu { fill: var(--hx-neu); } .nf-dot.emb { fill: var(--hx-emb); } .nf-dot.sym { fill: var(--hx-sym); }
+.nf-dotn { font: 700 12px var(--font-mono); fill: #0a0f20; pointer-events: none; }
+html:not([data-theme="dark"]) .nf-dotn { fill: #fff; }
+.nf-flow { stroke: var(--hx-line2); stroke-width: 2; stroke-dasharray: 3 5; fill: none; }
+.nf-pulse { fill: var(--hx-text); opacity: .85; }
+.nf-brk { fill: none; stroke-width: 3; stroke-linecap: round; } .nf-brk.emb { stroke: var(--hx-emb); } .nf-brk.sym { stroke: var(--hx-sym); }
+.nf-vlab { font: 600 9.5px var(--font-mono); letter-spacing: .2em; } .nf-vlab.emb { fill: var(--hx-emb); } .nf-vlab.sym { fill: var(--hx-sym); }
+.nf-readid { font: 700 22px var(--font-serif); fill: var(--hx-sym); }
+.nf-read.on .nf-readid { fill: var(--hx-emb); }
+.nf-readn { font: 500 11.5px var(--font-primary); fill: var(--hx-soft); }
+.nf-formula { font: 500 13px var(--font-mono); fill: var(--hx-text); }
+.nf-meta { font: 600 15px var(--font-mono); fill: var(--hx-text); }
+.nf-mini { font: 500 10.5px var(--font-mono); fill: var(--hx-muted); }
+.nf-okc { fill: rgba(110, 231, 183, .16); stroke: var(--hx-ok); stroke-width: 1.4; }
+.nf-noc { fill: rgba(255, 107, 154, .12); stroke: var(--hx-neg); stroke-width: 1.4; }
+.nf-ok { fill: none; stroke: var(--hx-ok); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nf-no { fill: none; stroke: var(--hx-neg); stroke-width: 2.4; stroke-linecap: round; }
+.nf-track { fill: rgba(127, 127, 160, .16); }
+.nf-bar.hi { fill: var(--hx-ok); } .nf-bar.mid { fill: var(--hx-emb); } .nf-bar.lo { fill: var(--hx-sym); }
+.nf-score { font: 700 14px var(--font-mono); fill: var(--hx-text); }
+.nf-pillhi { fill: rgba(167, 139, 250, .14); stroke: var(--hx-emb); stroke-width: 1.4; }
+.nf-pilltxt { font: 600 13.5px var(--font-primary); fill: var(--hx-text); }
+.nf-pipe { stroke-width: 1.6; fill: rgba(127, 127, 160, .06); }
+.nf-pipe.neu { stroke: var(--hx-neu); } .nf-pipe.emb { stroke: var(--hx-emb); } .nf-pipe.sym { stroke: var(--hx-sym); } .nf-pipe.ok { stroke: var(--hx-ok); }
+.nf-pipet { font: 700 17px var(--font-mono); fill: var(--hx-text); }
+.nf-pipet.sm { font-size: 11.5px; }
+.nf-arrow { fill: none; stroke: var(--hx-muted); stroke-width: 1.6; }
+.nf-num { font: 700 26px var(--font-serif); fill: var(--hx-sym); }
+.nf-num.sm { font-size: 20px; }
+@media (prefers-reduced-motion: reduce) { .em-flow { animation: none; } .nf-pulse { display: none; } }
+
+/* emblem type sized for ~280px-wide cards */
+.em-head { font-size: 15px; } .em-lab { font-size: 17px !important; } .em-sub { font-size: 13.5px; }
+.em-tiny { font-size: 12.5px; } .em-alab { font-size: 13px; } .em-code { font-size: 13px; } .em-num { font-size: 15px; }
+.nf-pipet.sm { font-size: 10.5px; }
+.em-bar.hi { fill: url(#emg2); stroke: none; }
+
+/* phones/tablets: the off-canvas menu must not widen the page */
+html, body { overflow-x: clip; }
+@media (max-width: 1240px) {
+  .navbar, html[data-theme="dark"] .navbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--hx-bg); }
+  .nav-menu { background: var(--hx-bg2) !important; border-left: 1px solid var(--hx-line); }
+}
+
+/* research map: readable on phones (scrolls inside its own box) */
+@media (max-width: 720px) {
+  .rmap-graph-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #rmapGraph { min-width: 700px; }
+}
