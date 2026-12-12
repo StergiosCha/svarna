@@ -20,17 +20,18 @@ FOOT = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8").strip()
 RESEARCH_PAGES = {"research.html", "nli.html", "greek-nlp.html", "type-theory.html",
                   "digital-humanities.html", "distance-studies.html", "llms.html"}
 TEAM_PAGES = {"team.html"}
+INTERACTIVE_PAGES = {"learn.html", "demos.html"}
 SKIP = re.compile(r"^google[0-9a-f]+\.html$")
 
 
 def nav_for(page: str) -> str:
     nav = NAV
     href = f'href="{page}"'
-    if page in RESEARCH_PAGES or page in TEAM_PAGES:
-        label = "Research" if page in RESEARCH_PAGES else "Team"
+    if page in RESEARCH_PAGES or page in TEAM_PAGES or page in INTERACTIVE_PAGES:
+        label = "Research" if page in RESEARCH_PAGES else ("Team" if page in TEAM_PAGES else "Interactive")
         nav = nav.replace(f'onclick="return false;" style="cursor: pointer;">{label}</a>',
                           f'onclick="return false;" style="cursor: pointer;" class="active">{label}</a>', 1)
-    if page not in RESEARCH_PAGES and page not in TEAM_PAGES:
+    if page not in RESEARCH_PAGES and page not in TEAM_PAGES and page not in INTERACTIVE_PAGES:
         nav = nav.replace(f'<li><a {href}>', f'<li><a {href} class="active">', 1)
     return nav
 

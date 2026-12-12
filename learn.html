@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SVARNA">
+    <meta property="og:title" content="Learn & Explore | SVARNA">
+    <meta property="og:description" content="Interactive courses, the Formal Atlas of Semantics and live research tools from the SVARNA lab.">
+    <meta property="og:image" content="https://stergioscha.github.io/svarna/images/og-image.png">
+    <meta property="og:url" content="https://stergioscha.github.io/svarna/learn.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Learn & Explore | SVARNA">
+    <meta name="twitter:description" content="Interactive courses, the Formal Atlas of Semantics and live research tools from the SVARNA lab.">
+    <meta name="twitter:image" content="https://stergioscha.github.io/svarna/images/og-image.png">
+    <title>Learn &amp; Explore | SVARNA</title>
+    <link rel="canonical" href="https://stergioscha.github.io/svarna/learn.html">
+    <meta name="description" content="Interactive courses, the Formal Atlas of Semantics and live research tools from the SVARNA lab.">
+    <link rel="icon" type="image/png" href="images/svarna-logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="hip.css">
+    <script>(function(){try{var t=localStorage.getItem('svarna-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="images/svarna-logo.png" alt="SVARNA Lab Logo" class="logo"
+                        onerror="this.style.display='none'">
+                    <h1>SVARNA</h1>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li class="has-dropdown">
+                    <a href="#" onclick="return false;" style="cursor: pointer;">Research</a>
+                    <ul class="nav-dropdown">
+                        <li><a href="research.html">Overview</a></li>
+                        <li><a href="nli.html">Natural Language Inference</a></li>
+                        <li><a href="greek-nlp.html">Greek NLP</a></li>
+                        <li><a href="type-theory.html">Type-Theoretical Semantics</a></li>
+                        <li><a href="digital-humanities.html">Digital Humanities</a></li>
+                        <li><a href="distance-studies.html">Linguistic Distance Studies</a></li>
+                        <li><a href="llms.html">Large Language Models</a></li>
+                    </ul>
+                </li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="datasets.html">Datasets</a></li>
+                <li class="has-dropdown">
+                    <a href="#" onclick="return false;" style="cursor: pointer;">Team</a>
+                    <ul class="nav-dropdown">
+                        <li><a href="team.html">Team Overview</a></li>
+                        <li><a href="team.html#director">Lab Director</a></li>
+                        <li><a href="team.html#join">Join Our Team</a></li>
+                    </ul>
+                </li>
+                <li><a href="news.html">News</a></li>
+                <li class="has-dropdown">
+                    <a href="#" onclick="return false;" style="cursor: pointer;" class="active">Interactive</a>
+                    <ul class="nav-dropdown">
+                        <li><a href="learn.html">Learn &amp; Explore</a></li>
+                        <li><a href="learn.html#atlas">Formal Atlas</a></li>
+                        <li><a href="learn.html#courses">Courses</a></li>
+                        <li><a href="demos.html">Live Demos</a></li>
+                    </ul>
+                </li>
+                <li><a href="software.html">Software</a></li>
+                <li><a href="research-map.html">Research Map</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="theme-li"><button class="theme-toggle" type="button" aria-label="Toggle theme">&#9790;</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Learn &amp; Explore</h1>
+            <p class="subtitle">Interactive courses, mechanised theories of meaning and live tools</p>
+            <p class="meta">Formal semantics · Digital humanities · Greek language technology</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="hx-grid">
+                <article class="hx-proj emb" id="atlas">
+                    <p class="hx-eyebrow"><b>Mechanised semantics</b> · Coq / Rocq</p>
+                    <h3><a href="https://orange-beach-0c447e210.5.azurestaticapps.net" target="_blank" rel="noopener">Formal Atlas of Semantics</a></h3>
+                    <p>What must be made explicit, assumed or added to mechanise a semantic theory, and what changes when different choices are made? The atlas connects a 230-source survey with Coq implementations, source-to-code audits, checked comparisons and countermodels.</p>
+                    <ul class="hx-facts">
+                        <li>Montague, Modern Type Theories, TTR, DisCoCat and more, side by side</li>
+                        <li>Read the Coq source and check editable copies live in the browser</li>
+                        <li>Scoped comparisons between theories, phenomenon by phenomenon</li>
+                    </ul>
+                    <div class="hx-actions">
+                        <a class="btn btn-primary" href="https://orange-beach-0c447e210.5.azurestaticapps.net" target="_blank" rel="noopener">Explore the atlas ↗</a>
+                        <a class="btn btn-secondary" href="https://arxiv.org/abs/2611.19509" target="_blank" rel="noopener">Paper</a>
+                        <a class="btn btn-secondary" href="https://github.com/StergiosCha/formal_atlas_of_semantics" target="_blank" rel="noopener">Code</a>
+                    </div>
+                </article>
+                <article class="hx-proj sym" id="courses">
+                    <p class="hx-eyebrow"><b>Interactive course</b> · CLARIN:EL Summer School 2026</p>
+                    <h3><a href="https://stergioschatzikyriakidis.org/teaching/clarin-2026/" target="_blank" rel="noopener">AI Applications for Language Analysis</a></h3>
+                    <p>A talk and hands-on workshop for digital humanities: Greek poetry and rhyme, literary emotion, historical knowledge graphs, corpora and dialect generation. Follow each question from its source text to a proposed analysis and the evidence behind it.</p>
+                    <ul class="hx-facts">
+                        <li>Eleven activities with complete texts, copyable prompts and saved outputs</li>
+                        <li>Interactive graphs and links into the lab's live tools</li>
+                        <li>Slides, worksheet, worked examples and an offline bundle</li>
+                    </ul>
+                    <div class="hx-actions">
+                        <a class="btn btn-primary" href="https://stergioschatzikyriakidis.org/teaching/clarin-2026/demo.html" target="_blank" rel="noopener">Open the workshop ↗</a>
+                        <a class="btn btn-secondary" href="https://stergioschatzikyriakidis.org/teaching/clarin-2026/" target="_blank" rel="noopener">Course page &amp; materials</a>
+                    </div>
+                </article>
+                <article class="hx-proj neu">
+                    <p class="hx-eyebrow"><b>Live platform</b> · 500M+ words</p>
+                    <h3><a href="https://greek-corpus-workbench.wonderfulhill-e1c9f1a0.westeurope.azurecontainerapps.io" target="_blank" rel="noopener">Svarna Greek Corpus Workbench</a></h3>
+                    <p>Concordances, frequencies, discourse markers, keyness and LLM-assisted analysis over five databases of Modern Greek, in your browser.</p>
+                    <ul class="hx-facts">
+                        <li>507,459,111 words across 32 sub-corpora</li>
+                        <li>Institutional, literary, dialectal, social-media and historical Greek</li>
+                    </ul>
+                    <div class="hx-actions">
+                        <a class="btn btn-primary" href="https://greek-corpus-workbench.wonderfulhill-e1c9f1a0.westeurope.azurecontainerapps.io" target="_blank" rel="noopener">Open the workbench ↗</a>
+                        <a class="btn btn-secondary" href="demos.html">All live demos</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <img src="images/svarna-hero.png" alt="SVARNA" style="height:54px;width:auto;display:block;margin:0 auto 0.75rem;opacity:0.95;">
+            <p>&copy; 2026 SVARNA &middot; Semantics, Variation And Reasoning in Neural-symbolic Architectures<br><span style="display:block;margin-top:0.4rem;font-size:0.82em;opacity:0.7;">Independent research lab &middot; Athens.</span></p>
+            <div class="powered-by">
+                <span class="powered-by-text">Powered by</span>
+                <a href="https://www.simasiaai.gr/" target="_blank" rel="noopener noreferrer">
+                    <img src="images/simasia-mark.png" alt="SimasiaAI" class="powered-by-logo"
+                        onerror="this.style.display='none'">
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="mobile-menu.js"></script>
+    <script src="theme.js"></script>
+    <script src="bg.js" defer></script>
+</body>
+</html>

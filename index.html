@@ -21,11 +21,12 @@
     <link rel="icon" type="image/png" href="images/svarna-logo.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="enhance.css">
+    <link rel="stylesheet" href="hip.css">
     <script>(function(){try{var t=localStorage.getItem('svarna-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600&family=JetBrains+Mono&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <script type="application/ld+json">
 {
@@ -92,7 +93,15 @@
                     </ul>
                 </li>
                 <li><a href="news.html">News</a></li>
-                <li><a href="demos.html">Live Demos</a></li>
+                <li class="has-dropdown">
+                    <a href="#" onclick="return false;" style="cursor: pointer;">Interactive</a>
+                    <ul class="nav-dropdown">
+                        <li><a href="learn.html">Learn &amp; Explore</a></li>
+                        <li><a href="learn.html#atlas">Formal Atlas</a></li>
+                        <li><a href="learn.html#courses">Courses</a></li>
+                        <li><a href="demos.html">Live Demos</a></li>
+                    </ul>
+                </li>
                 <li><a href="software.html">Software</a></li>
                 <li><a href="research-map.html">Research Map</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -114,9 +123,9 @@
                 <a href="datasets.html" class="btn btn-secondary">View Datasets</a>
             </div>
             <div class="hero-stats">
-                <a class="hero-stat" href="publications.html"><b><!--stat:publications-->41<!--/stat--></b><span>publications</span></a>
+                <a class="hero-stat" href="publications.html"><b><!--stat:publications-->44<!--/stat--></b><span>publications</span></a>
                 <a class="hero-stat" href="datasets.html"><b><!--stat:datasets-->6<!--/stat--></b><span>datasets</span></a>
-                <a class="hero-stat" href="software.html"><b><!--stat:software-->34<!--/stat--></b><span>tools &amp; resources</span></a>
+                <a class="hero-stat" href="software.html"><b><!--stat:software-->35<!--/stat--></b><span>tools &amp; resources</span></a>
                 <a class="hero-stat" href="demos.html"><b><!--stat:demos-->9<!--/stat--></b><span>live demos</span></a>
             </div>
         </div>
@@ -148,6 +157,62 @@
         </div>
     </section>
 
+
+    <!-- Explore & learn -->
+    <section class="section" id="explore">
+        <div class="container">
+            <div class="section-header">
+                <p class="nz-eyebrow">explore &amp; learn</p>
+                <h2>Atlases, courses and live tools</h2>
+                <p class="section-subtitle">Work with the lab's research directly: browse mechanised theories of meaning, follow an interactive course, or query half a billion words of Greek.</p>
+            </div>
+            <div class="hx-grid">
+                <article class="hx-proj emb" id="atlas">
+                    <p class="hx-eyebrow"><b>Mechanised semantics</b> · Coq / Rocq</p>
+                    <h3><a href="https://orange-beach-0c447e210.5.azurestaticapps.net" target="_blank" rel="noopener">Formal Atlas of Semantics</a></h3>
+                    <p>What must be made explicit, assumed or added to mechanise a semantic theory, and what changes when different choices are made? The atlas connects a 230-source survey with Coq implementations, source-to-code audits, checked comparisons and countermodels.</p>
+                    <ul class="hx-facts">
+                        <li>Montague, Modern Type Theories, TTR, DisCoCat and more, side by side</li>
+                        <li>Read the Coq source and check editable copies live in the browser</li>
+                        <li>Scoped comparisons between theories, phenomenon by phenomenon</li>
+                    </ul>
+                    <div class="hx-actions">
+                        <a class="btn btn-primary" href="https://orange-beach-0c447e210.5.azurestaticapps.net" target="_blank" rel="noopener">Explore the atlas ↗</a>
+                        <a class="btn btn-secondary" href="https://arxiv.org/abs/2611.19509" target="_blank" rel="noopener">Paper</a>
+                        <a class="btn btn-secondary" href="https://github.com/StergiosCha/formal_atlas_of_semantics" target="_blank" rel="noopener">Code</a>
+                    </div>
+                </article>
+                <article class="hx-proj sym" id="courses">
+                    <p class="hx-eyebrow"><b>Interactive course</b> · CLARIN:EL Summer School 2026</p>
+                    <h3><a href="https://stergioschatzikyriakidis.org/teaching/clarin-2026/" target="_blank" rel="noopener">AI Applications for Language Analysis</a></h3>
+                    <p>A talk and hands-on workshop for digital humanities: Greek poetry and rhyme, literary emotion, historical knowledge graphs, corpora and dialect generation. Follow each question from its source text to a proposed analysis and the evidence behind it.</p>
+                    <ul class="hx-facts">
+                        <li>Eleven activities with complete texts, copyable prompts and saved outputs</li>
+                        <li>Interactive graphs and links into the lab's live tools</li>
+                        <li>Slides, worksheet, worked examples and an offline bundle</li>
+                    </ul>
+                    <div class="hx-actions">
+                        <a class="btn btn-primary" href="https://stergioschatzikyriakidis.org/teaching/clarin-2026/demo.html" target="_blank" rel="noopener">Open the workshop ↗</a>
+                        <a class="btn btn-secondary" href="https://stergioschatzikyriakidis.org/teaching/clarin-2026/" target="_blank" rel="noopener">Course page &amp; materials</a>
+                    </div>
+                </article>
+                <article class="hx-proj neu">
+                    <p class="hx-eyebrow"><b>Live platform</b> · 500M+ words</p>
+                    <h3><a href="https://greek-corpus-workbench.wonderfulhill-e1c9f1a0.westeurope.azurecontainerapps.io" target="_blank" rel="noopener">Svarna Greek Corpus Workbench</a></h3>
+                    <p>Concordances, frequencies, discourse markers, keyness and LLM-assisted analysis over five databases of Modern Greek, in your browser.</p>
+                    <ul class="hx-facts">
+                        <li>507,459,111 words across 32 sub-corpora</li>
+                        <li>Institutional, literary, dialectal, social-media and historical Greek</li>
+                    </ul>
+                    <div class="hx-actions">
+                        <a class="btn btn-primary" href="https://greek-corpus-workbench.wonderfulhill-e1c9f1a0.westeurope.azurecontainerapps.io" target="_blank" rel="noopener">Open the workbench ↗</a>
+                        <a class="btn btn-secondary" href="demos.html">All live demos</a>
+                    </div>
+                </article>
+            </div>
+            <div class="hx-more"><a class="btn btn-secondary" href="learn.html">Learn &amp; explore →</a></div>
+        </div>
+    </section>
 
     <!-- Research Highlights -->
     <section class="section section-alt">
@@ -410,6 +475,7 @@
     <script src="mobile-menu.js"></script>
     <script src="theme.js"></script>
     <script src="svarna-viz.js"></script>
+    <script src="bg.js" defer></script>
 </body>
 
 </html>

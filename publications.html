@@ -18,10 +18,11 @@
     <meta name="description" content="Research publications from SVARNA: 30+ papers on NLP, type theory, Greek linguistics, and neural-symbolic AI (2022-2025).">
     <link rel="icon" type="image/png" href="images/svarna-logo.png">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="hip.css">
     <script>(function(){try{var t=localStorage.getItem('svarna-theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
@@ -63,7 +64,15 @@
                     </ul>
                 </li>
                 <li><a href="news.html">News</a></li>
-                <li><a href="demos.html">Live Demos</a></li>
+                <li class="has-dropdown">
+                    <a href="#" onclick="return false;" style="cursor: pointer;">Interactive</a>
+                    <ul class="nav-dropdown">
+                        <li><a href="learn.html">Learn &amp; Explore</a></li>
+                        <li><a href="learn.html#atlas">Formal Atlas</a></li>
+                        <li><a href="learn.html#courses">Courses</a></li>
+                        <li><a href="demos.html">Live Demos</a></li>
+                    </ul>
+                </li>
                 <li><a href="software.html">Software</a></li>
                 <li><a href="research-map.html">Research Map</a></li>
                 <li><a href="contact.html">Contact</a></li>
@@ -97,6 +106,25 @@
 
             <!-- 2026 Publications -->
             <h2 class="mt-xl mb-lg">2026 Publications</h2>
+
+            <div class="publication-card">
+                <h3 class="publication-title">Path Grammars: Separating Surface Order from Structure in Incremental Syntax</h3>
+                <div class="publication-authors">Talman, A., Chatzikyriakidis, S.</div>
+                <p class="card-text mt-md">Rewriting systems whose derivations move left to right through a phrase-structure tree, guided by a stack, separating surface order from structure in incremental syntax. Preprint, 2026.</p>
+                <div class="publication-links">
+                    <a href="https://arxiv.org/abs/2612.06231" class="pub-link" target="_blank">📄 arXiv</a>
+                </div>
+            </div>
+
+            <div class="publication-card">
+                <h3 class="publication-title">Formalizing Formal Semantics: The Formal Atlas</h3>
+                <div class="publication-authors">Chatzikyriakidis, S., Talman, A.</div>
+                <p class="card-text mt-md">Influential papers in formal semantics mechanised in Coq, with an atlas of what each theory needs to be made explicit. Preprint, 2026.</p>
+                <div class="publication-links">
+                    <a href="https://arxiv.org/abs/2611.19509" class="pub-link" target="_blank">📄 arXiv</a>
+                    <a href="https://orange-beach-0c447e210.5.azurestaticapps.net" class="pub-link" target="_blank">🧭 Explore the atlas</a>
+                </div>
+            </div>
 
             <div class="publication-card">
                 <h3 class="publication-title">Dialogical Interaction, Types, and the Structure of Meaning</h3>
@@ -527,5 +555,6 @@
     </footer>
     <script src="mobile-menu.js"></script>
     <script src="theme.js"></script>
+    <script src="bg.js" defer></script>
 </body>
 </html>
